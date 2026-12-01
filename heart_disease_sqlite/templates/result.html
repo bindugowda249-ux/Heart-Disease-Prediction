@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Prediction Result</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<div class="result-container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <div class="result-box {{ 'danger' if 'Detected' in result else 'safe' }}">
+            <h2>{{result}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Risk Probability</h3>
+            <p class="risk">{{risk}}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Best Algorithm</h3>
+            <p class="algo">{{best_algo}}</p>
+        </div>
+
+        <h2>Model Metrics</h2>
+
+        <div class="table-box">
+            {{table|safe}}
+        </div>
+
+        <br>
+        <a href="/" class="btn">Predict Again</a>
+
+    </div>
+    
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <img src="{{ url_for('static', filename='accuracy.png') }}?v={{range(1,1000)|random}}">
+        <img src="{{ url_for('static', filename='precision.png') }}?v={{range(1,1000)|random}}">
+        <img src="{{ url_for('static', filename='recall.png') }}?v={{range(1,1000)|random}}">
+        <img src="{{ url_for('static', filename='f1.png') }}?v={{range(1,1000)|random}}">
+
+    </div>
+
+</div>
+
+
+
+</body>
+
+</html>

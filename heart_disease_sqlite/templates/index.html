@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Heart Disease Prediction</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script>
+
+function info(text){
+alert(text)
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <a href="/logout" class="logout-btn">Logout</a>
+
+    <span class="heart">❤️</span>
+
+    Heart Disease Prediction System
+
+    <span class="heart">❤️</span>
+
+</div>
+
+<div class="container">
+
+<form method="POST" action="/predict">
+
+<div class="form-grid">
+
+<!-- Patient ID -->
+
+<div class="field">
+<label>Patient ID</label>
+<input name="patient_id"
+value="{{patient.patient_id if patient else ''}}"
+onchange="this.form.method='POST';this.form.action='/';this.form.submit()">
+</div>
+
+<!-- Patient Name -->
+
+<div class="field">
+<label>Patient Name</label>
+<input name="patient_name"
+value="{{patient.patient_name if patient else ''}}">
+</div>
+
+<!-- Age -->
+
+<div class="field">
+<label>Age</label>
+<input name="age"
+value="{{patient.age if patient else ''}}">
+<!-- <span class="info" onclick="info('Age of patient in years. Normal: 20-100 years')">ℹ</span> -->
+</div>
+
+<!-- Sex -->
+
+<div class="field">
+<label>Gender</label>
+
+<select name="sex">
+
+<option value="1"
+{% if patient and patient.sex=='1' %}selected{% endif %}>Male</option>
+
+<option value="0"
+{% if patient and patient.sex=='0' %}selected{% endif %}>Female</option>
+
+</select>
+
+<span class="info" onclick="info('Gender of patient')">ℹ</span>
+
+</div>
+
+<!-- Chest Pain -->
+
+<div class="field">
+
+<label>Chest Pain</label>
+
+<select name="cp">
+
+<option value="0"
+{% if patient and patient.cp=='0' %}selected{% endif %}>Typical</option>
+
+<option value="1"
+{% if patient and patient.cp=='1' %}selected{% endif %}>Atypical</option>
+
+<option value="2"
+{% if patient and patient.cp=='2' %}selected{% endif %}>Non Anginal</option>
+
+<option value="3"
+{% if patient and patient.cp=='3' %}selected{% endif %}>Asymptomatic</option>
+
+</select>
+
+<span class="info" onclick="info('Type of chest pain')">ℹ</span>
+
+</div>
+
+<!-- Resting BP -->
+
+<div class="field">
+<label>Resting BP</label>
+<div class="input-box">
+    <input type="number" name="trestbps" min="80" max="200"
+    value="{{patient.trestbps if patient else ''}}">
+    <small>(Range: 80 - 200 mmHg)</small>
+</div>
+<span class="info" onclick="info('Normal BP: 90-120 mmHg')">ℹ</span>
+
+</div>
+
+<!-- Cholesterol -->
+
+<div class="field">
+
+<label>Cholesterol</label>
+<div class="input-box">
+    <input type="number" name="chol" min="100" max="400"
+    value="{{patient.chol if patient else ''}}">
+    <small>(Range: 100 - 400 mg/dL)</small>
+</div>
+<span class="info" onclick="info('Normal cholesterol < 200 mg/dL')">ℹ</span>
+
+</div>
+
+<!-- Fasting Blood Sugar -->
+
+<div class="field">
+
+<label>Fasting Blood Sugar</label>
+
+<select name="fbs">
+
+<option value="0"
+{% if patient and patient.fbs=='0' %}selected{% endif %}>False</option>
+
+<option value="1"
+{% if patient and patient.fbs=='1' %}selected{% endif %}>True</option>
+
+</select>
+
+<span class="info" onclick="info('Fasting sugar >120 mg/dL indicates risk')">ℹ</span>
+
+</div>
+
+<!-- Rest ECG -->
+
+<div class="field">
+
+<label>Rest ECG</label>
+
+<select name="restecg">
+
+<option value="0"
+{% if patient and patient.restecg=='0' %}selected{% endif %}>Normal</option>
+
+<option value="1"
+{% if patient and patient.restecg=='1' %}selected{% endif %}>Abnormal</option>
+
+</select>
+
+<span class="info" onclick="info('Electrocardiographic result')">ℹ</span>
+
+</div>
+
+<!-- Max Heart Rate -->
+
+<div class="field">
+
+<label>Max Heart Rate</label>
+<div class="input-box">
+    <input type="number" name="thalach" min="60" max="220"
+    value="{{patient.thalach if patient else ''}}">
+    <small>(Range: 60 - 220 bpm)</small>
+</div>
+<span class="info" onclick="info('Normal range: 60-200 bpm')">ℹ</span>
+
+</div>
+
+<!-- Exercise Angina -->
+
+<div class="field">
+
+<label>Exercise Angina</label>
+
+<select name="exang">
+
+<option value="0"
+{% if patient and patient.exang=='0' %}selected{% endif %}>No</option>
+
+<option value="1"
+{% if patient and patient.exang=='1' %}selected{% endif %}>Yes</option>
+
+</select>
+
+<span class="info" onclick="info('Chest pain during exercise')">ℹ</span>
+
+</div>
+
+<!-- Oldpeak -->
+
+<div class="field">
+
+<label>Oldpeak</label>
+<div class="input-box">
+    <input type="number" step="0.1" name="oldpeak" min="0" max="6"
+    value="{{patient.oldpeak if patient else ''}}">
+    <small>(Range: 0 - 6)</small>
+</div>
+<span class="info" onclick="info('ST depression induced by exercise; Value can be between 0 to 6')">ℹ</span>
+
+</div>
+
+<!-- Slope -->
+
+<div class="field">
+
+<label>Slope</label>
+
+<select name="slope">
+
+<option value="0"
+{% if patient and patient.slope=='0' %}selected{% endif %}>Upsloping</option>
+
+<option value="1"
+{% if patient and patient.slope=='1' %}selected{% endif %}>Flat</option>
+
+<option value="2"
+{% if patient and patient.slope=='2' %}selected{% endif %}>Downsloping</option>
+
+</select>
+
+<span class="info" onclick="info('Slope of ST segment')">ℹ</span>
+
+</div>
+
+<!-- Major Vessels -->
+
+<div class="field">
+
+<label>Major Vessels</label>
+
+<select name="ca">
+
+<option value="0"
+{% if patient and patient.ca=='0' %}selected{% endif %}>0</option>
+
+<option value="1"
+{% if patient and patient.ca=='1' %}selected{% endif %}>1</option>
+
+<option value="2"
+{% if patient and patient.ca=='2' %}selected{% endif %}>2</option>
+
+<option value="3"
+{% if patient and patient.ca=='3' %}selected{% endif %}>3</option>
+
+</select>
+
+<span class="info" onclick="info('Number of vessels colored by fluoroscopy')">ℹ</span>
+
+</div>
+
+<!-- Thal -->
+
+<div class="field">
+
+<label>Thal</label>
+
+<select name="thal">
+
+<option value="0"
+{% if patient and patient.thal=='0' %}selected{% endif %}>Normal</option>
+
+<option value="1"
+{% if patient and patient.thal=='1' %}selected{% endif %}>Fixed Defect</option>
+
+<option value="2"
+{% if patient and patient.thal=='2' %}selected{% endif %}>Reversible Defect</option>
+
+</select>
+
+<span class="info" onclick="info('Thalassemia test result')">ℹ</span>
+
+</div>
+
+</div>
+
+<div class="center">
+<button type="submit">Predict</button>
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

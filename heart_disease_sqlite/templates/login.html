@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="header">
+    <span class="heart">❤️</span>
+    Heart Disease Prediction System
+    <span class="heart">❤️</span>
+</div>
+
+<div class="login-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="login-left">
+        <img src="{{ url_for('static', filename='heart.png') }}">
+    </div>
+
+    <!-- RIGHT LOGIN -->
+    <div class="login-right">
+        <form method="POST" >
+            <h2>Admin Login</h2>
+
+            <input type="text" name="username" placeholder="Username" required autocomplete="off">
+            <br><br>
+            <input type="password" name="password" placeholder="Password" required autocomplete="off">
+            <br>
+            <button type="submit">Login</button>
+
+            {% if error %}
+            <div id="error-msg">{{ error }}</div>
+            {% endif %}
+        </form>
+    </div>
+
+</div>
+
+<script>
+// Hide error after 3 seconds
+setTimeout(() => {
+    const msg = document.getElementById('error-msg');
+    if (msg) msg.style.display = 'none';
+}, 3000);
+</script>
+
+</body>
+</html>
